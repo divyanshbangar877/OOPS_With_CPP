@@ -30,3 +30,9 @@ Student *s1=new Student("raman",32.3,3);
 delete s1;
     return 0;
 }
+
+
+
+// Destructor automatically invoke hota hai, lekin dynamically allocated memory automatically free nahi hoti jab tak tum usko properly release na karo.
+// 1. Agar new se memory allocate ki aur delete nahi kiya, toh kya hoga? agar class me new se memory allocate kri lekin delete se variable free nhi kiye toh kya
+// Answer: Memory Leak

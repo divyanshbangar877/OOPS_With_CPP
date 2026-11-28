@@ -45,3 +45,11 @@ int main() {
 
     return 0;
 }
+
+// diff b/w virtual function and pure virtaul function
+
+// Code	Meaning
+// virtual void sound()	Virtual function
+// virtual void sound() = 0	Pure virtual function
+// Virtual function wali class	Object bana sakte ho
+// Pure virtual function wali class	Abstract class, direct object nahi bana sakte

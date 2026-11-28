@@ -56,7 +56,7 @@ int main(){
 int *arr=new int[20];
 arr[0]=1;
 
-Vector *v=new Vector;
+Vector *v=new Vector; // Vector *v=new Vector(); diff in below 
 v->push_back(10);
 v->print();
 v->push_back(20);
@@ -73,3 +73,9 @@ cout<<endl;
 cout<<v->get(10);
 
 }
+
+// new Vector → Default initialization. Normal int members uninitialized (garbage/indeterminate) reh sakte hain.
+
+
+
+// new Vector() → Value initialization. Normal int members zero initialize hote hain (agar user-defined constructor unhe initialize nahi karta).

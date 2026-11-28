@@ -50,7 +50,8 @@ int *ptr=new int(250);
 cout<<(*ptr); //iska mtlb dynamic memeory allocation kiya iska memory heap me store hoga aur ye runtime memory allocaton hai
 
 //printing 
-Cricketer *c2=new Cricketer("Virat kohli",9300,50);
+Cricketer *c2=new Cricketer("Virat kohli",9300,50);  // or without passing values in onconsturcotr
+                                                         //Cricketer *c2=new Cricketer();
 
 cout<<c1.name<<endl;//Rohit sharma
 cout<<(*c2).name<<endl; // Virat kohli;

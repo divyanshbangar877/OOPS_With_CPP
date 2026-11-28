@@ -29,7 +29,7 @@ public:
 int main(){
 
     Student *s1=new Student("Naman sharam",11,93); // or Student s1("naman sharma",11,93) both way workds
-// s1.setter("Naman sharma",11,9.4);
+// s1.setter("Naman sharma",11,9.4);  
 s1->getter();
 
 

@@ -25,9 +25,10 @@ int main(){
     Cricketer c1("Rohit sharma",18000,4.5);
    
 
-
+     
 
     int runs=10;
+   
     c1.print(runs);
 
 }
@@ -38,7 +39,7 @@ int main(){
 // }
 
 
-**************************
+// **************************
 // pass by reference_
      
 // Online C++ compiler (editor)

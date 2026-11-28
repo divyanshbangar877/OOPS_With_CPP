@@ -36,3 +36,9 @@ s3.name="Mukul joshi";
 s3.rollno=26;
 s3.print();
 }
+
+
+******************************************************
+// Agar new Keyword ya pointer se class ya vairable banayi toh shallow copy hogi phir deep copy nhi hoga
+
+

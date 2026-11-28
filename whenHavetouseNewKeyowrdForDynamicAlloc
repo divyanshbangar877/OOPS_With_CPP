@@ -1,0 +1,115 @@
+`new` se object tab create karna chahiye jab tumhe **runtime par dynamically object create karna ho ya object ki lifetime ko normal scope se independent manage karna ho.**
+
+Har jagah `new` use karna beneficial nahi hai.
+
+### **1. Jab runtime par object create karna ho**
+
+Maan lo user se input lena hai ki kitne students hain.
+
+```
+int n;
+cin >> n;
+
+Student* students = new Student[n];
+
+// Students ke saath work karo
+
+delete[] students;
+```
+
+Yahan runtime par `n` decide ho raha hai, isliye dynamic allocation useful ho sakta hai.
+
+Modern C++ mein is case mein `vector<Student>` generally better hai.
+
+### **2. Jab object ki lifetime scope se aage maintain karni ho**
+
+Example:
+
+```
+Student* createStudent() {
+    Student* s = new Student("Rahul");
+    return s;
+}
+
+int main() {
+    Student* s1 = createStudent();
+
+    cout << s1->name;
+
+    delete s1;
+}
+```
+
+Object function ke return hone ke baad bhi exist karta hai.
+
+Lekin modern C++ mein yahan `unique_ptr` use karna better hai.
+
+### **3. Jab polymorphism use karna ho**
+
+Ye OOP ka important use case hai.
+
+```
+class Animal {
+public:
+    virtual void sound() {
+        cout << "Animal sound";
+    }
+
+    virtual ~Animal() = default;
+};
+
+class Dog : public Animal {
+public:
+    void sound() override {
+        cout << "Bark";
+    }
+};
+
+int main() {
+    Animal* a = new Dog();
+
+    a->sound();
+
+    delete a;
+}
+```
+
+Output:
+
+```
+Bark
+```
+
+Yahan base class pointer derived class ke object ko point kar raha hai.
+
+Modern C++ mein:
+
+```
+unique_ptr<Animal> a = make_unique<Dog>();
+a->sound();
+```
+
+Ye preferred approach hai.
+
+## **4. Practical comparison**
+
+| Situation                               | Kya use karein?                    |
+| --------------------------------------- | ---------------------------------- |
+| Normal student object                   | `Student s1;`                      |
+| Dynamic array of students               | `vector<Student>`                  |
+| Dynamic object with exclusive ownership | `unique_ptr<Student>`              |
+| Multiple shared owners                  | `shared_ptr<Student>`              |
+| Polymorphism                            | Base class pointer / smart pointer |
+
+## **Ek important rule yaad rakho**
+
+**Modern C++ preference**
+
+1. Normal object creation
+2. STL containers (`vector`, `map` etc.)
+3. Smart pointers (`unique_ptr`, `shared_ptr`)
+4. Raw `new/delete` only when genuinely needed
+
+**Tumhare OOP learning ke liye:** Abhi normal objects se Constructor, Destructor, Copy Constructor, Deep Copy aur Inheritance practice karo. `new` ko sirf isliye mat use karo kyunki C++ mein dynamic allocation available hai.
+
+Ek common misconception hai ki `new` use karna advanced C++ programming ka sign hai. Actually modern C++ mein unnecessary raw `new/delete` avoid karna better programming practice hai.
